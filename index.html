@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SentinelX AI-powered cybersecurity monitoring dashboard">
+    <title>SentinelX | Cybersecurity Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <div>
+                    <h2>Sentinel<span>X</span></h2>
+                    <small>CYBER DEFENSE PLATFORM</small>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="menu-label">MAIN MENU</p>
+
+                <a href="#overview" class="nav-link active">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#threats" class="nav-link">
+                    <span>◈</span> Threat Detection
+                </a>
+
+                <a href="#activity" class="nav-link">
+                    <span>⌁</span> Login Activity
+                </a>
+
+                <a href="#alerts" class="nav-link">
+                    <span>⚑</span> Security Alerts
+                    <span class="nav-count">4</span>
+                </a>
+
+                <a href="#blocked" class="nav-link">
+                    <span>⊘</span> Blocked IPs
+                </a>
+
+                <a href="#reports" class="nav-link">
+                    <span>▤</span> Reports
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong>System Operational</strong>
+                        <small>All services running</small>
+                    </div>
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">SL</div>
+                    <div>
+                        <strong>Security Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="overview">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <p class="breadcrumb">Workspace / Overview</p>
+                    <h1>Security Overview</h1>
+                </div>
+
+                <div class="topbar-actions">
+                    <div class="live-indicator">
+                        <span class="status-dot"></span>
+                        LIVE MONITORING
+                    </div>
+
+                    <button class="icon-button" id="themeToggle" title="Toggle theme">
+                        ☾
+                    </button>
+
+                    <button class="admin-button">Admin ▾</button>
+                </div>
+            </header>
+
+
+            <!-- WELCOME -->
+            <section class="welcome-section">
+                <div>
+                    <h2>Welcome to SentinelX 👋</h2>
+                    <p>Your security operations at a glance. Stay ahead of cyber threats.</p>
+                </div>
+
+                <div class="date-display" id="currentDate">
+                    Security Dashboard
+                </div>
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Events</span>
+                        <span class="stat-icon blue">⌁</span>
+                    </div>
+                    <h2 id="totalEvents">12,840</h2>
+                    <p class="positive">↑ 12.5% <span>vs last week</span></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Critical Threats</span>
+                        <span class="stat-icon red">⚠</span>
+                    </div>
+                    <h2 id="criticalThreats">08</h2>
+                    <p class="negative">↑ 3 <span>vs last week</span></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Suspicious Logins</span>
+                        <span class="stat-icon orange">◈</span>
+                    </div>
+                    <h2 id="suspiciousLogins">124</h2>
+                    <p class="negative">↑ 8.2% <span>vs last week</span></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Blocked IPs</span>
+                        <span class="stat-icon green">⊘</span>
+                    </div>
+                    <h2 id="blockedIPs">36</h2>
+                    <p class="positive">↑ 5 <span>vs last week</span></p>
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+            <section class="charts-grid">
+
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Threat Activity</h3>
+                            <p>Security events over time</p>
+                        </div>
+                        <select id="chartFilter">
+                            <option value="7">Last 7 days</option>
+                            <option value="14">Last 14 days</option>
+                            <option value="30">Last 30 days</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="threatChart"></canvas>
+                    </div>
+                </div>
+
+
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Threat Distribution</h3>
+                            <p>Classification of detected events</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container doughnut-container">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+
+                    <div class="chart-legend">
+                        <span><i class="legend-dot safe"></i> Safe</span>
+                        <span><i class="legend-dot suspicious"></i> Suspicious</span>
+                        <span><i class="legend-dot critical"></i> Critical</span>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- THREAT DETECTION -->
+            <section class="panel table-panel" id="threats">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Recent Threat Detection</h3>
+                        <p>Latest detected security events</p>
+                    </div>
+
+                    <button class="outline-button" id="viewThreats">
+                        View All →
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IP ADDRESS</th>
+                                <th>ACTIVITY</th>
+                                <th>RISK SCORE</th>
+                                <th>SEVERITY</th>
+                                <th>TIME</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="threatTable">
+                            <tr>
+                                <td>192.168.1.105</td>
+                                <td>Multiple Failed Logins</td>
+                                <td>92/100</td>
+                                <td><span class="badge critical">Critical</span></td>
+                                <td>2 min ago</td>
+                            </tr>
+
+                            <tr>
+                                <td>103.45.21.89</td>
+                                <td>Unusual Login Location</td>
+                                <td>74/100</td>
+                                <td><span class="badge suspicious">Suspicious</span></td>
+                                <td>8 min ago</td>
+                            </tr>
+
+                            <tr>
+                                <td>172.16.0.45</td>
+                                <td>Repeated Login Attempts</td>
+                                <td>86/100</td>
+                                <td><span class="badge critical">Critical</span></td>
+                                <td>15 min ago</td>
+                            </tr>
+
+                            <tr>
+                                <td>192.168.1.24</td>
+                                <td>Normal User Login</td>
+                                <td>08/100</td>
+                                <td><span class="badge safe">Safe</span></td>
+                                <td>22 min ago</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- LOWER GRID -->
+            <section class="bottom-grid">
+
+                <div class="panel" id="alerts">
+                    <div class="panel-header">
+                        <div>
+                            <h3>Security Alerts</h3>
+                            <p>Important security notifications</p>
+                        </div>
+                        <span class="alert-count">4 New</span>
+                    </div>
+
+                    <div class="alert-list" id="alertList">
+
+                        <div class="alert-item">
+                            <div class="alert-symbol red-bg">!</div>
+                            <div>
+                                <strong>Critical Login Attack</strong>
+                                <p>Multiple failed login attempts detected.</p>
+                                <small>2 minutes ago</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-symbol orange-bg">⚠</div>
+                            <div>
+                                <strong>Suspicious IP Detected</strong>
+                                <p>Unusual login activity identified.</p>
+                                <small>8 minutes ago</small>
+                            </div>
+                        </div>
+
+                        <div class="alert-item">
+                            <div class="alert-symbol blue-bg">i</div>
+                            <div>
+                                <strong>Security Scan Completed</strong>
+                                <p>Monitoring system is operational.</p>
+                                <small>20 minutes ago</small>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="panel" id="blocked">
+                    <div class="panel-header">
+                        <div>
+                            <h3>IP Protection</h3>
+                            <p>Simulated defensive response</p>
+                        </div>
+                        <span class="protection-status">● Active</span>
+                    </div>
+
+                    <div class="protection-box">
+                        <div class="protection-icon">🛡️</div>
+                        <h2 id="protectionCount">36</h2>
+                        <p>IP addresses protected</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ipInput">Enter IP address to simulate blocking</label>
+                        <input
+                            type="text"
+                            id="ipInput"
+                            placeholder="Example: 192.168.1.100"
+                        >
+                    </div>
+
+                    <button class="primary-button" id="blockIPButton">
+                        ⊘ Simulate IP Block
+                    </button>
+
+                    <p class="simulation-note">
+                        Demo only. No real network blocking is performed.
+                    </p>
+
+                    <div id="blockMessage" class="block-message"></div>
+                </div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="panel reports-panel" id="reports">
+                <div class="panel-header">
+                    <div>
+                        <h3>Security Summary</h3>
+                        <p>Quick overview of system protection</p>
+                    </div>
+                    <button class="outline-button" id="downloadReport">
+                        ↓ Export Report
+                    </button>
+                </div>
+
+                <div class="summary-grid">
+                    <div>
+                        <span>System Status</span>
+                        <strong class="green-text">Operational</strong>
+                    </div>
+                    <div>
+                        <span>Threat Detection</span>
+                        <strong>Enabled</strong>
+                    </div>
+                    <div>
+                        <span>Monitoring Mode</span>
+                        <strong>Simulation</strong>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer>
+                <p>© 2026 SentinelX. AI-Powered Cybersecurity Monitoring Platform.</p>
+                <p>Built with ❤️ by Team SentinelX</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
